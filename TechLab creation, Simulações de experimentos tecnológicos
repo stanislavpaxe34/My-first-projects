@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paxe TechLab - Experimentos Tecnológicos Virtuais</title>
+    <meta name="description" content="Paxe TechLab: Ambiente virtual interativo para simulação de experimentos em cybersecurity, análise de dados, cloud computing e mais" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta name="author" content="Lovable" />
+
+    <meta property="og:title" content="c554c62c-7770-427d-85cf-73c29918b241" />
+    <meta property="og:description" content="Lovable Generated Project" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Lovable" />
+    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+                                                     SRC INDEX/CSS
+
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 220 25% 6%;
+    --foreground: 180 100% 95%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 180 100% 95%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 180 100% 95%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 220 25% 6%;
+
+    --secondary: 45 100% 55%;
+    --secondary-foreground: 220 25% 6%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 180 30% 65%;
+
+    --accent: 45 100% 55%;
+    --accent-foreground: 220 25% 6%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 180 100% 95%;
+
+    --border: 180 60% 30%;
+    --input: 220 15% 18%;
+    --ring: 180 100% 50%;
+
+    --radius: 0.5rem;
+
+    --cyan: 180 100% 50%;
+    --gold: 45 100% 55%;
+    --cyan-glow: 180 100% 50%;
+    --gold-glow: 45 100% 55%;
+    --terminal-bg: 220 25% 6%;
+    --terminal-text: 180 100% 95%;
+    
+    --gradient-cyber: linear-gradient(135deg, hsl(180 100% 40%), hsl(45 100% 50%));
+    --gradient-hero: linear-gradient(135deg, hsl(180 100% 50% / 0.2), hsl(45 100% 55% / 0.2));
+    --gradient-terminal: linear-gradient(180deg, hsl(220 25% 6%), hsl(220 20% 10%));
+    --glow-cyan: 0 0 30px hsl(180 100% 50% / 0.6);
+    --glow-gold: 0 0 30px hsl(45 100% 55% / 0.6);
+    --glow-combined: 0 0 40px hsl(180 100% 50% / 0.4), 0 0 60px hsl(45 100% 55% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: var(--glow-cyan);
+  }
+  
+  .text-glow-gold {
+    text-shadow: var(--glow-gold);
+  }
+
+  .text-glow-combined {
+    text-shadow: var(--glow-combined);
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  .animate-typing {
+    overflow: hidden;
+    border-right: 2px solid hsl(var(--primary));
+    white-space: nowrap;
+    animation: typing 3s steps(40) 1s both, blink 0.75s step-end infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { 
+      filter: drop-shadow(0 0 10px hsl(var(--cyan-glow) / 0.8)) drop-shadow(0 0 20px hsl(var(--gold-glow) / 0.4));
+    }
+    50% { 
+      filter: drop-shadow(0 0 25px hsl(var(--cyan-glow) / 1)) drop-shadow(0 0 35px hsl(var(--gold-glow) / 0.6));
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink {
+    50% { border-color: transparent; }
+  }
+
+  @keyframes scan-line {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  .scan-effect::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, hsl(var(--primary)), transparent);
+    animation: scan-line 3s linear infinite;
+  }
+}
+
+
+
+                                   SRC PAGES/INDEX.tsx
+
+import { Link } from "react-router-dom";
+import { Shield, BarChart3, Cloud, Terminal, Network, Database } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+
+const labs = [
+  {
+    id: "cybersecurity",
+    title: "Cybersecurity Lab",
+    description: "Simule ataques, análise de vulnerabilidades e testes de penetração",
+    icon: Shield,
+    color: "text-cyan",
+    path: "/lab/cybersecurity"
+  },
+  {
+    id: "data-analytics",
+    title: "Data Analytics Lab",
+    description: "Visualize e analise grandes volumes de dados em tempo real",
+    icon: BarChart3,
+    color: "text-gold",
+    path: "/lab/data-analytics"
+  },
+  {
+    id: "cloud",
+    title: "Cloud Computing Lab",
+    description: "Configure e gerencie infraestrutura cloud virtual",
+    icon: Cloud,
+    color: "text-cyan",
+    path: "/lab/cloud"
+  },
+  {
+    id: "network",
+    title: "Network Monitoring",
+    description: "Monitore tráfego de rede e identifique anomalias",
+    icon: Network,
+    color: "text-gold",
+    path: "/lab/network"
+  },
+  {
+    id: "terminal",
+    title: "Terminal Hacking",
+    description: "Pratique comandos e scripts em ambiente seguro",
+    icon: Terminal,
+    color: "text-cyan",
+    path: "/lab/terminal"
+  },
+  {
+    id: "database",
+    title: "Database Security",
+    description: "Teste injeções SQL e proteções de banco de dados",
+    icon: Database,
+    color: "text-gold",
+    path: "/lab/database"
+  }
+];
+
+const Index = () => {
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-background via-card to-background relative overflow-hidden">
+      {/* Animated background grid with cyan and gold */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,215,0,0.08)_1px,transparent_1px)] bg-[size:50px_50px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,black,transparent)]" />
+      
+      {/* Animated gradient orbs */}
+      <div className="absolute top-20 left-10 w-96 h-96 bg-primary/20 rounded-full blur-3xl animate-pulse" />
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-secondary/20 rounded-full blur-3xl animate-pulse" style={{ animationDelay: "1s" }} />
+      
+      {/* Scanning line effect with gradient */}
+      <div className="absolute inset-0 pointer-events-none opacity-30">
+        <div className="absolute w-full h-[3px] bg-gradient-to-r from-transparent via-primary via-secondary to-transparent animate-pulse" 
+             style={{ animation: "scan-line 8s linear infinite" }} />
+      </div>
+
+      <div className="relative z-10 container mx-auto px-4 py-12">
+        <header className="text-center mb-16 space-y-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/50 bg-card/50 backdrop-blur mb-4 shadow-lg shadow-primary/20">
+            <Terminal className="w-4 h-4 text-primary animate-pulse" />
+            <span className="text-sm font-mono text-primary">Sistema Online</span>
+          </div>
+          
+          <h1 className="text-5xl md:text-7xl font-bold text-glow-combined mb-4 animate-pulse-glow">
+            <span className="text-primary">Paxe</span> <span className="text-secondary">TechLab</span>
+          </h1>
+          
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto font-mono">
+            &gt; Ambiente virtual para experimentação tecnológica segura
+          </p>
+        </header>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
+          {labs.map((lab) => (
+            <Link key={lab.id} to={lab.path}>
+              <Card className="group relative overflow-hidden border-primary/30 bg-card/90 backdrop-blur hover:border-primary/80 hover:border-secondary/50 transition-all duration-300 hover:scale-[1.05] hover:shadow-2xl hover:shadow-primary/30">
+                {/* Hover gradient effect */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-tl from-secondary/10 via-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                
+                <CardHeader className="relative">
+                  <div className={`w-12 h-12 rounded-lg bg-gradient-to-br from-primary/20 to-secondary/20 flex items-center justify-center mb-4 group-hover:scale-110 group-hover:rotate-6 transition-all duration-300 shadow-lg shadow-primary/20`}>
+                    <lab.icon className={`w-6 h-6 ${lab.color} group-hover:drop-shadow-[0_0_8px_rgba(0,255,255,0.8)]`} />
+                  </div>
+                  <CardTitle className="text-xl font-bold group-hover:text-primary group-hover:text-glow transition-all duration-300">
+                    {lab.title}
+                  </CardTitle>
+                  <CardDescription className="font-mono text-sm text-muted-foreground group-hover:text-foreground transition-colors">
+                    {lab.description}
+                  </CardDescription>
+                </CardHeader>
+                
+                <CardContent className="relative">
+                  <Button 
+                    variant="ghost" 
+                    className="w-full group-hover:bg-gradient-to-r group-hover:from-primary/20 group-hover:to-secondary/20 group-hover:text-primary group-hover:border-primary/50 border border-primary/30 font-mono transition-all duration-300 shadow-md group-hover:shadow-lg group-hover:shadow-primary/30"
+                  >
+                    Iniciar Simulação →
+                  </Button>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+        </div>
+
+        <footer className="mt-20 text-center">
+          <div className="inline-flex items-center gap-2 text-sm text-muted-foreground font-mono">
+            <div className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+            <span>Todos os experimentos são simulados e seguros</span>
+          </div>
+        </footer>
+      </div>
+    </div>
+  );
+};
+
+export default Index;
+
+
+
+                              
+
+                             TAIL WIND CONFIG.ts
+
+import type { Config } from "tailwindcss";
+
+export default {
+  darkMode: ["class"],
+  content: ["./pages/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  prefix: "",
+  theme: {
+    container: {
+      center: true,
+      padding: "2rem",
+      screens: {
+        "2xl": "1400px",
+      },
+    },
+    extend: {
+      colors: {
+        border: "hsl(var(--border))",
+        input: "hsl(var(--input))",
+        ring: "hsl(var(--ring))",
+        background: "hsl(var(--background))",
+        foreground: "hsl(var(--foreground))",
+        primary: {
+          DEFAULT: "hsl(var(--primary))",
+          foreground: "hsl(var(--primary-foreground))",
+        },
+        secondary: {
+          DEFAULT: "hsl(var(--secondary))",
+          foreground: "hsl(var(--secondary-foreground))",
+        },
+        destructive: {
+          DEFAULT: "hsl(var(--destructive))",
+          foreground: "hsl(var(--destructive-foreground))",
+        },
+        muted: {
+          DEFAULT: "hsl(var(--muted))",
+          foreground: "hsl(var(--muted-foreground))",
+        },
+        accent: {
+          DEFAULT: "hsl(var(--accent))",
+          foreground: "hsl(var(--accent-foreground))",
+        },
+        popover: {
+          DEFAULT: "hsl(var(--popover))",
+          foreground: "hsl(var(--popover-foreground))",
+        },
+        card: {
+          DEFAULT: "hsl(var(--card))",
+          foreground: "hsl(var(--card-foreground))",
+        },
+        cyan: {
+          DEFAULT: "hsl(var(--cyan))",
+          glow: "hsl(var(--cyan-glow))",
+        },
+        gold: {
+          DEFAULT: "hsl(var(--gold))",
+          glow: "hsl(var(--gold-glow))",
+        },
+        terminal: {
+          bg: "hsl(var(--terminal-bg))",
+          text: "hsl(var(--terminal-text))",
+        },
+      },
+      borderRadius: {
+        lg: "var(--radius)",
+        md: "calc(var(--radius) - 2px)",
+        sm: "calc(var(--radius) - 4px)",
+      },
+      keyframes: {
+        "accordion-down": {
+          from: {
+            height: "0",
+          },
+          to: {
+            height: "var(--radix-accordion-content-height)",
+          },
+        },
+        "accordion-up": {
+          from: {
+            height: "var(--radix-accordion-content-height)",
+          },
+          to: {
+            height: "0",
+          },
+        },
+      },
+      animation: {
+        "accordion-down": "accordion-down 0.2s ease-out",
+        "accordion-up": "accordion-up 0.2s ease-out",
+      },
+    },
+  },
+  plugins: [require("tailwindcss-animate")],
+} satisfies Config;
+
+
+
+
